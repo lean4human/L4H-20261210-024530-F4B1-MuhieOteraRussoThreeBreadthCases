@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-024530-F4B1-MuhieOteraRussoThreeBreadthCases",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite group $G$ and each positive divisor $d$ of $|G|$, put\n$$\nL_d(G)=\\{x\\in G\\mid x^d=1\\},\\qquad b_d(G)=\\frac{|L_d(G)|}{d},\n\\qquad B(G)=\\max_{d\\mid |G|} b_d(G).\n$$\nMust $|G|\\le B(G)(B(G)+1)$ hold whenever $G$ satisfies at least one of the following conditions?\n\n- **(ii)** For some prime $p$, the group $G$ is a $p$-group and has a nontrivial subgroup partition.\n- **(iii)** For some prime $p$, the group $G$ is not a $p$-group and its Hughes subgroup $H_p(G)$ is proper.\n- **(iv)** The group $G$ has a Frobenius complement.",
+          "title": "Muhie–Otera–Russo Conjecture 4.3 for partitioned p-groups, Hughes–Thompson groups, and Frobenius groups",
+          "value": "The inequality bounds the order of a finite group in terms of the largest normalized count of roots of the identity. The three cases address the families singled out at the end of §4."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群。对于 $|G|$ 的每个正因子 $d$，令\n$$\nL_d(G)=\\{x\\in G\\mid x^d=1\\},\\qquad b_d(G)=\\frac{|L_d(G)|}{d},\n\\qquad B(G)=\\max_{d\\mid |G|} b_d(G).\n$$\n若 $G$ 满足下列至少一个条件，是否必有 $|G|\\le B(G)(B(G)+1)$？\n\n- **(ii)** 存在素数 $p$，使得 $G$ 是 $p$ 群且具有非平凡子群分划。\n- **(iii)** 存在素数 $p$，使得 $G$ 不是 $p$ 群且其 Hughes 子群 $H_p(G)$ 是真子群。\n- **(iv)** $G$ 具有 Frobenius 补子群。",
+          "title": "Muhie–Otera–Russo 猜想 4.3 在有非平凡分划的 p 群、Hughes–Thompson 群与 Frobenius 群上的情形",
+          "value": "该不等式用单位元的最大归一化根数控制有限群的阶，覆盖论文第 4 节末尾点名的三类群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Seid Kassaw Muhie",
+          "Daniele Ettore Otera",
+          "Francesco G. Russo"
+        ],
+        "locator": "arXiv:2506.19675v1, §4, p. 13, the paragraph immediately before Conjecture 4.3 and the first sentence of Conjecture 4.3 restricted to Theorem 2.1(ii)–(iv) on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Muhie, Otera, and Russo prove membership in their breadth class for the families in Theorem 1.4. They single out Theorem 2.1(ii)–(iv) as open in §4. The TrureTuring declaration D5.S3.FiniteGroups.MuhieOteraRussoBreadth.card_le_globalBreadth_of_three_families proves the three cases stated here. In case (ii) it derives properness of the Hughes subgroup from the partition hypothesis.",
+        "revision": "299fe23c09e6ce3678f97ebcea81064fafc25614",
+        "sha256": "e3ff6811e98ff09dbcc1f8281385fdf626d8461fe25310de7089f2bab0e38eaa"
+      },
+      "state": "preparing",
+      "target_digest": "65ab2216b274415df288668508f49457ed0c700aafdaae946956e55125ab3189"
+    }
+  }
 }
