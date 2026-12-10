@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "L_d(G)=\\{x\\in G\\mid x^d=1\\}",
+      "id": "root-count",
+      "lean_fragment": "Nat.card {x : G // x ^ d = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b_d(G)=\\frac{|L_d(G)|}{d}",
+      "id": "local-breadth",
+      "lean_fragment": "MuhieOteraRussoPartitionBreadth.rootCount G d / d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(G)=\\max_{d\\mid |G|} b_d(G).",
+      "id": "global-breadth",
+      "lean_fragment": "(Nat.card G).divisors.sup (MuhieOteraRussoPartitionBreadth.localBreadth G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nontrivial subgroup partition is a collection of at least two distinct nontrivial subgroups in which each nonidentity element belongs to exactly one member.",
+      "id": "nontrivial-subgroup-partition",
+      "lean_fragment": "members : Set (Subgroup G)\n  member_ne_bot : ∀ P ∈ members, P ≠ ⊥\n  exists_distinct : ∃ P ∈ members, ∃ Q ∈ members, P ≠ Q\n  unique_member : ∀ x : G, x ≠ 1 → ∃! P, P ∈ members ∧ x ∈ P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Hughes subgroup is $H_p(G)=\\langle\\{x\\in G\\mid x^p\\ne1\\}\\rangle$.",
+      "id": "hughes-subgroup",
+      "lean_fragment": "Subgroup.closure {x : G | x ^ p ≠ 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Frobenius complement is a nontrivial proper subgroup $H$ of $G$ such that $H\\cap gHg^{-1}=\\{1\\}$ for every $g\\in G\\setminus H$.",
+      "id": "frobenius-complement",
+      "lean_fragment": "H ≠ ⊥ ∧ H ≠ ⊤ ∧ ∀ g : G, g ∉ H → H ⊓ H.map (MulAut.conj g) = ⊥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(ii)** For some prime $p$, the group $G$ is a $p$-group and has a nontrivial subgroup partition.",
+      "id": "case-ii",
+      "lean_fragment": "Nonempty (NontrivialSubgroupPartition G) ∧ ∃ p : ℕ, p.Prime ∧ IsPGroup p G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(iii)** For some prime $p$, the group $G$ is not a $p$-group and its Hughes subgroup $H_p(G)$ is proper.",
+      "id": "case-iii",
+      "lean_fragment": "∃ p : ℕ, p.Prime ∧ ¬ IsPGroup p G ∧ hughesSubgroup G p ≠ ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**(iv)** The group $G$ has a Frobenius complement.",
+      "id": "case-iv",
+      "lean_fragment": "∃ H : Subgroup G, IsFrobeniusWithComplement G H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $|G|\\le B(G)(B(G)+1)$ hold whenever $G$ satisfies at least one of the following conditions?",
+      "id": "finite-group-order-bound",
+      "lean_fragment": "∀ (G : Type u) [Group G] [Finite G],\n    ((Nonempty (NontrivialSubgroupPartition G) ∧ ∃ p : ℕ, p.Prime ∧ IsPGroup p G) ∨\n      (∃ p : ℕ, p.Prime ∧ ¬ IsPGroup p G ∧ hughesSubgroup G p ≠ ⊤) ∨\n      (∃ H : Subgroup G, IsFrobeniusWithComplement G H)) →\n    Nat.card G ≤ globalBreadth G * (globalBreadth G + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-299fe23c09e6ce3678f97ebcea81064fafc25614",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the order bound for partitioned p-groups, Hughes–Thompson groups and Frobenius groups using group order, natural-valued breadth and the disjunction of the three family criteria.",
+      "credit": "Seid Kassaw Muhie, Daniele Ettore Otera and Francesco G. Russo pose these cases in arXiv:2506.19675v1. Their Theorem 1.4 treats the other families named there. TrureTuring records a formal proof of the three-family bound at its pinned declaration.",
+      "motivation": "Global breadth measures how large the normalized root count can be at a divisor of the group order. The question asks how this statistic controls order for three families of finite groups singled out in Section 4.",
+      "statement": "For a finite group $G$ and each positive divisor $d$ of $|G|$, put\n$$\nL_d(G)=\\{x\\in G\\mid x^d=1\\},\\qquad b_d(G)=\\frac{|L_d(G)|}{d},\n\\qquad B(G)=\\max_{d\\mid |G|} b_d(G).\n$$\nMust $|G|\\le B(G)(B(G)+1)$ hold whenever $G$ satisfies at least one of the following conditions?\n\n- **(ii)** For some prime $p$, the group $G$ is a $p$-group and has a nontrivial subgroup partition.\n- **(iii)** For some prime $p$, the group $G$ is not a $p$-group and its Hughes subgroup $H_p(G)$ is proper.\n- **(iv)** The group $G$ has a Frobenius complement.",
+      "title": "Muhie–Otera–Russo Conjecture 4.3 for partitioned p-groups, Hughes–Thompson groups, and Frobenius groups"
+    },
+    "zh": {
+      "contribution": "冻结目标用自然数值的广度、群阶和三项假设的析取，形式化有非平凡分划的 p 群、Hughes–Thompson 群和 Frobenius 群的阶数界。",
+      "credit": "Seid Kassaw Muhie、Daniele Ettore Otera 与 Francesco G. Russo 在 arXiv:2506.19675v1 第 13 页提出这三种情形。论文定理 1.4 处理分类中其余各类，TrureTuring 的固定声明给出本题三类的形式化证明。",
+      "motivation": "全局广度是单位元的根数按正因子归一化后取最大值。论文第 4 节询问它能否统一控制点名的三类有限群的阶。",
+      "statement": "设 $G$ 为有限群。对于 $|G|$ 的每个正因子 $d$，令\n$$\nL_d(G)=\\{x\\in G\\mid x^d=1\\},\\qquad b_d(G)=\\frac{|L_d(G)|}{d},\n\\qquad B(G)=\\max_{d\\mid |G|} b_d(G).\n$$\n若 $G$ 满足下列至少一个条件，是否必有 $|G|\\le B(G)(B(G)+1)$？\n\n- **(ii)** 存在素数 $p$，使得 $G$ 是 $p$ 群且具有非平凡子群分划。\n- **(iii)** 存在素数 $p$，使得 $G$ 不是 $p$ 群且其 Hughes 子群 $H_p(G)$ 是真子群。\n- **(iv)** $G$ 具有 Frobenius 补子群。",
+      "title": "Muhie–Otera–Russo 猜想 4.3 在有非平凡分划的 p 群、Hughes–Thompson 群与 Frobenius 群上的情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024530-F4B1-MuhieOteraRussoThreeBreadthCases",
+  "review_scope": {
+    "boundary_cases": "The divisor 1 is always present and the identity is always counted. Distinct partition members and nontrivial proper complements impose the relevant exclusions.",
+    "correspondence": {
+      "conclusion": "Every finite group satisfying at least one family criterion has order at most its global breadth times one more than its global breadth.",
+      "correspondence": "Natural-number division agrees with the exact breadth at every selected positive divisor by Frobenius divisibility. The remaining predicates follow the group definitions directly.",
+      "definitions": "Equations (1.1)–(1.3) give root counts and breadth, Definition 1.2 gives partitions, and §2 gives the Hughes subgroup and the cited Frobenius criterion.",
+      "hypotheses": "The alternatives are existence of a partition and a prime p witnessing the p-group condition, the Hughes–Thompson criterion at a prime, or existence of a Frobenius complement.",
+      "reviewer": "site-review-sM2i46DjlOXkuenzFmrI1LMc_4Y7JqqTK5Tl8ogrY9w",
+      "scope": "The audit covers the three cases named in §4. It accounts for the partition restriction in case (ii) and treats the universal conjecture and existence questions as separate scopes.",
+      "source_statement": "The question is on page 13 in the paragraph before Conjecture 4.3 and its first sentence restricted to Theorem 2.1(ii)–(iv) on page 3."
+    },
+    "dependencies": "The frozen target imports Mathlib. The correspondence uses the source’s classical divisibility statement and standard Frobenius complement definition. The proof candidate cites the pinned TrureTuring declaration.",
+    "domains": "G is a finite group, d ranges over the positive divisors of its order, p over primes in the relevant cases, and H over subgroups of G.",
+    "nonvacuity": "C₂ × C₂ meets the partitioned p-group hypothesis. The group S₃ realizes both the Hughes–Thompson hypothesis at 2 and the Frobenius complement hypothesis.",
+    "preparer": "site-publication-299fe23c09e6ce3678f97ebcea81064fafc25614",
+    "reviewer": "site-review-sM2i46DjlOXkuenzFmrI1LMc_4Y7JqqTK5Tl8ogrY9w",
+    "source_sha256": "e3ff6811e98ff09dbcc1f8281385fdf626d8461fe25310de7089f2bab0e38eaa",
+    "target_digest": "65ab2216b274415df288668508f49457ed0c700aafdaae946956e55125ab3189"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seid Kassaw Muhie",
+      "Daniele Ettore Otera",
+      "Francesco G. Russo"
+    ],
+    "locator": "arXiv:2506.19675v1, §4, p. 13, the paragraph immediately before Conjecture 4.3 and the first sentence of Conjecture 4.3 restricted to Theorem 2.1(ii)–(iv) on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Muhie, Otera, and Russo prove membership in their breadth class for the families in Theorem 1.4. They single out Theorem 2.1(ii)–(iv) as open in §4. The TrureTuring declaration D5.S3.FiniteGroups.MuhieOteraRussoBreadth.card_le_globalBreadth_of_three_families proves the three cases stated here. In case (ii) it derives properness of the Hughes subgroup from the partition hypothesis.",
+    "revision": "299fe23c09e6ce3678f97ebcea81064fafc25614",
+    "sha256": "e3ff6811e98ff09dbcc1f8281385fdf626d8461fe25310de7089f2bab0e38eaa"
+  },
+  "source_digest": "e3ff6811e98ff09dbcc1f8281385fdf626d8461fe25310de7089f2bab0e38eaa",
+  "sources": {
+    "README.md": {
+      "sha256": "e3ff6811e98ff09dbcc1f8281385fdf626d8461fe25310de7089f2bab0e38eaa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- Definitions adapted from TrureTuring's MuhieOteraRussoBreadth module (Apache-2.0). -/\n\nuniverse u\n\nnoncomputable def MuhieOteraRussoPartitionBreadth.rootCount (G : Type u) [Group G]\n    (d : ℕ) : ℕ :=\n  Nat.card {x : G // x ^ d = 1}\n\nnoncomputable def MuhieOteraRussoPartitionBreadth.localBreadth (G : Type u) [Group G]\n    (d : ℕ) : ℕ :=\n  MuhieOteraRussoPartitionBreadth.rootCount G d / d\n\nnoncomputable def MuhieOteraRussoPartitionBreadth.globalBreadth (G : Type u) [Group G]\n    [Finite G] : ℕ :=\n  (Nat.card G).divisors.sup (MuhieOteraRussoPartitionBreadth.localBreadth G)\n\nstructure MuhieOteraRussoPartitionBreadth.NontrivialSubgroupPartition\n    (G : Type u) [Group G] where\n  members : Set (Subgroup G)\n  member_ne_bot : ∀ P ∈ members, P ≠ ⊥\n  exists_distinct : ∃ P ∈ members, ∃ Q ∈ members, P ≠ Q\n  unique_member : ∀ x : G, x ≠ 1 → ∃! P, P ∈ members ∧ x ∈ P\n\ndef MuhieOteraRussoPartitionBreadth.hughesSubgroup (G : Type u) [Group G]\n    (p : ℕ) : Subgroup G :=\n  Subgroup.closure {x : G | x ^ p ≠ 1}\n\ndef MuhieOteraRussoPartitionBreadth.IsFrobeniusWithComplement (G : Type u) [Group G]\n    (H : Subgroup G) : Prop :=\n  H ≠ ⊥ ∧ H ≠ ⊤ ∧ ∀ g : G, g ∉ H → H ⊓ H.map (MulAut.conj g) = ⊥\n\nopen MuhieOteraRussoPartitionBreadth\n\n/-- Conjecture 4.3 in cases (ii), (iii), and (iv) of Theorem 2.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Group G] [Finite G],\n    ((Nonempty (NontrivialSubgroupPartition G) ∧ ∃ p : ℕ, p.Prime ∧ IsPGroup p G) ∨\n      (∃ p : ℕ, p.Prime ∧ ¬ IsPGroup p G ∧ hughesSubgroup G p ≠ ⊤) ∨\n      (∃ H : Subgroup G, IsFrobeniusWithComplement G H)) →\n    Nat.card G ≤ globalBreadth G * (globalBreadth G + 1)\n",
+    "state": "preparing",
+    "target_digest": "65ab2216b274415df288668508f49457ed0c700aafdaae946956e55125ab3189"
+  },
+  "target_id": "proposition"
+}
