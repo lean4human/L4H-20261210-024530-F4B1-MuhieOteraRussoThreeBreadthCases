@@ -24,6 +24,30 @@
           "value": "该不等式用单位元的最大归一化根数控制有限群的阶，覆盖论文第 4 节末尾点名的三类群。"
         }
       },
+      "review": {
+        "boundary_cases": "The divisor 1 is always present and the identity is always counted. Distinct partition members and nontrivial proper complements impose the relevant exclusions.",
+        "correspondence": {
+          "conclusion": "Every finite group satisfying at least one family criterion has order at most its global breadth times one more than its global breadth.",
+          "correspondence": "Natural-number division agrees with the exact breadth at every selected positive divisor by Frobenius divisibility. The remaining predicates follow the group definitions directly.",
+          "definitions": "Equations (1.1)–(1.3) give root counts and breadth, Definition 1.2 gives partitions, and §2 gives the Hughes subgroup and the cited Frobenius criterion.",
+          "hypotheses": "The alternatives are existence of a partition and a prime p witnessing the p-group condition, the Hughes–Thompson criterion at a prime, or existence of a Frobenius complement.",
+          "reviewer": "site-review-sM2i46DjlOXkuenzFmrI1LMc_4Y7JqqTK5Tl8ogrY9w",
+          "scope": "The audit covers the three cases named in §4. It accounts for the partition restriction in case (ii) and treats the universal conjecture and existence questions as separate scopes.",
+          "source_statement": "The question is on page 13 in the paragraph before Conjecture 4.3 and its first sentence restricted to Theorem 2.1(ii)–(iv) on page 3."
+        },
+        "dependencies": "The frozen target imports Mathlib. The correspondence uses the source’s classical divisibility statement and standard Frobenius complement definition. The proof candidate cites the pinned TrureTuring declaration.",
+        "domains": "G is a finite group, d ranges over the positive divisors of its order, p over primes in the relevant cases, and H over subgroups of G.",
+        "evidence": {
+          "audit_sha256": "bdf07475c38c8998665051aa8368b0d755d8dfd1eed4e75a79773a50b08a7f20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c182a431de73fd4fb2bd64e5f40f1dfc4f51fd05eb1402e53b4b2b8863a54cc1"
+        },
+        "nonvacuity": "C₂ × C₂ meets the partitioned p-group hypothesis. The group S₃ realizes both the Hughes–Thompson hypothesis at 2 and the Frobenius complement hypothesis.",
+        "preparer": "site-publication-299fe23c09e6ce3678f97ebcea81064fafc25614",
+        "reviewer": "site-review-sM2i46DjlOXkuenzFmrI1LMc_4Y7JqqTK5Tl8ogrY9w",
+        "source_sha256": "e3ff6811e98ff09dbcc1f8281385fdf626d8461fe25310de7089f2bab0e38eaa",
+        "target_digest": "65ab2216b274415df288668508f49457ed0c700aafdaae946956e55125ab3189"
+      },
       "source": {
         "authors": [
           "Seid Kassaw Muhie",
@@ -36,7 +60,7 @@
         "revision": "299fe23c09e6ce3678f97ebcea81064fafc25614",
         "sha256": "e3ff6811e98ff09dbcc1f8281385fdf626d8461fe25310de7089f2bab0e38eaa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "65ab2216b274415df288668508f49457ed0c700aafdaae946956e55125ab3189"
     }
   }
